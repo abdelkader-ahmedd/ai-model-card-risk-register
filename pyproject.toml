@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-model-card-risk-register"
+version = "0.1.0"
+description = "Generate a model card + risk register (Markdown/JSON) from a JSON description of an AI system."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Abdelkader Ahmed" }]
+keywords = ["ai-security", "model-card", "risk-register", "prompt-injection", "llm"]
+dependencies = []
+
+[project.scripts]
+model-card-risk-register = "model_card_risk_register.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

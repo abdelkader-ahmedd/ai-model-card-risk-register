@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: CLI smoke test
+        run: |
+          PYTHONPATH=src python -m model_card_risk_register --help
+          PYTHONPATH=src python -m model_card_risk_register validate examples/sample_model.json
+          PYTHONPATH=src python -m model_card_risk_register generate examples/sample_model.json --format both --output-dir out/

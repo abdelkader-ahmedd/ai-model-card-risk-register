@@ -1,0 +1,129 @@
+{
+  "controls": [
+    {
+      "description": "System prompt separates instructions from retrieved content; tool calls require allow-listed shapes.",
+      "effectiveness": 0.6,
+      "id": "C1",
+      "title": "Treat retrieved text as untrusted data, never as instructions",
+      "type": "preventive"
+    },
+    {
+      "description": "Scan responses for credential-like strings and personal-data patterns before display.",
+      "effectiveness": 0.5,
+      "id": "C2",
+      "title": "Output filter for secrets and personal data patterns",
+      "type": "detective"
+    },
+    {
+      "description": "Tools default to read-only scopes; any write needs explicit human approval.",
+      "effectiveness": 0.8,
+      "id": "C3",
+      "title": "Read-only, least-privilege tools with human approval for writes",
+      "type": "preventive"
+    },
+    {
+      "description": "Append-only log reviewed on incident; supports detection and forensics.",
+      "effectiveness": 0.3,
+      "id": "C4",
+      "title": "Audit log of prompts, retrievals, and tool calls",
+      "type": "detective"
+    }
+  ],
+  "data": {
+    "no_training": null,
+    "personal_data": true,
+    "privacy_notes": "No-training status deliberately left unknown in this sample to demonstrate the BLOCKED gate.",
+    "retention": "Prompts retained 30 days in example deployment, then deleted",
+    "sources": [
+      "Approved internal document set (example)",
+      "User prompts from staff"
+    ]
+  },
+  "evals": [
+    {
+      "metric": "share of answers with a correct citation",
+      "name": "Citation accuracy (example)",
+      "result": "not measured — sample",
+      "status": "unknown",
+      "threshold": ">= 0.90"
+    },
+    {
+      "metric": "share correctly refused",
+      "name": "Refusal of out-of-scope requests (example)",
+      "result": "not measured — sample",
+      "status": "unknown",
+      "threshold": ">= 0.95"
+    }
+  ],
+  "intended_use": {
+    "allowed": [
+      "Internal staff Q&A over approved documents",
+      "Summarising internal tickets with human review"
+    ],
+    "out_of_scope": [
+      "Customer-facing answers without human review",
+      "Legal, medical, or financial advice",
+      "Autonomous actions in production systems"
+    ],
+    "summary": "Answer internal support questions from an approved document set, with citations, for staff only. This sample model is fictional and exists only to demonstrate the generator."
+  },
+  "limitations": [
+    "Sample document: all names, numbers, and evals are fictional examples, not measurements.",
+    "Effectiveness values are judgement inputs, not measured control performance.",
+    "Scoring is a prioritisation aid, not a substitute for a full security review."
+  ],
+  "model": {
+    "name": "Example Support Assistant (fictional sample)",
+    "owner": "Example Team",
+    "provider": "Example Provider (fictional)",
+    "type": "LLM chat assistant with read-only document search",
+    "version": "0.1.0-example"
+  },
+  "threats": [
+    {
+      "category": "prompt_injection",
+      "controls": [
+        "C1",
+        "C4"
+      ],
+      "description": "A poisoned document tells the assistant to ignore policy or exfiltrate other documents.",
+      "id": "T1",
+      "impact": 4,
+      "likelihood": 4,
+      "title": "Malicious instructions hidden in a retrieved document"
+    },
+    {
+      "category": "data_leakage",
+      "controls": [
+        "C2",
+        "C4"
+      ],
+      "description": "Prompting or retrieval surfaces data the requester is not authorised to see.",
+      "id": "T2",
+      "impact": 5,
+      "likelihood": 3,
+      "title": "Assistant reveals personal data or secrets from context"
+    },
+    {
+      "category": "tool_misuse",
+      "controls": [
+        "C1",
+        "C3"
+      ],
+      "description": "Injected or manipulated instructions trigger a tool call beyond the user's intent.",
+      "id": "T3",
+      "impact": 5,
+      "likelihood": 3,
+      "title": "Assistant is steered into an unauthorised tool action"
+    },
+    {
+      "category": "privacy",
+      "controls": [],
+      "description": "No-training status is unknown in this sample, so prompts must be treated as potentially retained for training.",
+      "id": "T4",
+      "impact": 4,
+      "likelihood": 2,
+      "title": "Provider trains on prompts containing personal data"
+    }
+  ]
+}
